@@ -1,0 +1,56 @@
+{
+  "append_only": [
+    "evidence/**"
+  ],
+  "no_delete": [
+    "docs/decisions/**",
+    "docs/claims/**"
+  ],
+  "immutable": [
+    {
+      "paths": [
+        "docs/decisions/**"
+      ],
+      "metadata": {
+        "status": "accepted"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "paths": [
+        "docs/claims/**"
+      ],
+      "field": "status",
+      "allowed": {
+        "proposed": [
+          "proposed",
+          "supported",
+          "challenged",
+          "superseded"
+        ],
+        "supported": [
+          "supported",
+          "challenged",
+          "superseded"
+        ],
+        "challenged": [
+          "challenged",
+          "supported",
+          "superseded"
+        ],
+        "superseded": [
+          "superseded"
+        ]
+      }
+    }
+  ],
+  "grow_only": [
+    {
+      "paths": [
+        "docs/claims/**"
+      ],
+      "field": "dissent"
+    }
+  ]
+}

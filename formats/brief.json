@@ -1,0 +1,67 @@
+{
+  "directory": "work",
+  "kind": "work",
+  "selector": {
+    "type": "brief"
+  },
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "W-0000",
+      "pattern": "W-\\d{4,}"
+    },
+    "status": {
+      "type": "string",
+      "example": "open",
+      "enum": [
+        "open",
+        "blocked",
+        "done"
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "example": "<YYYY-MM-DD>",
+      "format": "date"
+    },
+    "title": {
+      "type": "string",
+      "example": "<record title>",
+      "single_line": true
+    },
+    "type": {
+      "type": "string",
+      "example": "brief",
+      "enum": [
+        "brief"
+      ]
+    }
+  },
+  "title_field": "title",
+  "sections": [
+    {
+      "label": "Goal",
+      "hint": "outcome"
+    },
+    {
+      "label": "Scope",
+      "hint": "paths and records it may read and write, and exclusions"
+    },
+    {
+      "label": "Authority",
+      "hint": "may decide; must escalate"
+    },
+    {
+      "label": "Acceptance",
+      "hint": "commands and observable criteria runnable by others"
+    },
+    {
+      "label": "Withheld",
+      "hint": "what was deliberately not loaded or shown, or none"
+    },
+    {
+      "label": "Return",
+      "hint": "diff or branch; commands and output; proposed claims; not verified; open questions"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "directory": "docs/claims",
+  "kind": "claim",
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "C-0000",
+      "pattern": "C-\\d{4,}"
+    },
+    "status": {
+      "type": "string",
+      "example": "proposed",
+      "enum": [
+        "proposed",
+        "supported",
+        "challenged",
+        "superseded"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "example": "<one sentence>",
+      "single_line": true
+    },
+    "scope": {
+      "type": "string",
+      "example": "<conditions>"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "fields": {
+          "path": {
+            "type": "string",
+            "example": "<repository file>"
+          },
+          "rev": {
+            "type": "string",
+            "example": "<sha256:hex or commit ID>",
+            "pattern": "(?:sha256:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{64})"
+          }
+        }
+      },
+      "example": [
+        {
+          "path": "<repository file>",
+          "rev": "<sha256:hex or commit ID>"
+        }
+      ]
+    },
+    "support": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "fields": {
+          "path": {
+            "type": "string",
+            "example": "<evidence file>"
+          },
+          "rev": {
+            "type": "string",
+            "example": "<sha256:hex or commit ID>",
+            "pattern": "(?:sha256:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{64})"
+          },
+          "rank": {
+            "type": "integer",
+            "example": 1,
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      },
+      "example": [
+        {
+          "path": "<evidence file>",
+          "rev": "<sha256:hex or commit ID>",
+          "rank": 1
+        }
+      ]
+    },
+    "verified": {
+      "type": "string",
+      "example": "<method, command and output pointer>"
+    },
+    "not_verified": {
+      "type": "string",
+      "example": "<verification limits>"
+    },
+    "dissent": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "example": "<C-ID>",
+        "pattern": "C-\\d{4,}"
+      },
+      "example": []
+    },
+    "successor": {
+      "type": "string",
+      "example": "<C-ID>",
+      "pattern": "C-\\d{4,}",
+      "required": false
+    }
+  },
+  "rules": [
+    {
+      "when": {
+        "status": "supported"
+      },
+      "min_items": {
+        "depends_on": 1,
+        "support": 1
+      }
+    },
+    {
+      "when": {
+        "status": "superseded"
+      },
+      "require": [
+        "successor"
+      ]
+    }
+  ],
+  "title_field": "claim",
+  "sections": []
+}

@@ -1,0 +1,7 @@
+{
+  "bootstrap_words": 1500,
+  "index_words": 750,
+  "stale_days": 14,
+  "max_commit_files": 40,
+  "max_commit_lines": 2000
+}

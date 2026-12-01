@@ -1,0 +1,9 @@
+# Generated from policy/authority.json; do not edit.
+/AGENTS.md @schilds
+/docs/spec/ @schilds
+/docs/decisions/ @schilds
+/docs/claims/ @schilds
+/.github/ @schilds
+/tools/state/ @schilds
+/formats/ @schilds
+/policy/ @schilds
