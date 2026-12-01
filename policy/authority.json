@@ -1,0 +1,13 @@
+{
+  "owner": "@schilds",
+  "gated_paths": [
+    "AGENTS.md",
+    "docs/spec/**",
+    "docs/decisions/**",
+    "docs/claims/**",
+    ".github/**",
+    "tools/state/**",
+    "formats/**",
+    "policy/**"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "directory": "docs/spec",
+  "kind": "spec",
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "S-0000",
+      "pattern": "S-\\d{4,}"
+    },
+    "status": {
+      "type": "string",
+      "example": "active",
+      "enum": [
+        "active",
+        "superseded"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "example": "<record title>",
+      "single_line": true
+    },
+    "successor": {
+      "type": "string",
+      "example": "<S-ID>",
+      "pattern": "S-\\d{4,}",
+      "required": false
+    }
+  },
+  "rules": [
+    {
+      "when": {
+        "status": "superseded"
+      },
+      "require": [
+        "successor"
+      ]
+    }
+  ],
+  "title_field": "title",
+  "heading": true,
+  "sections": [
+    {
+      "label": "Purpose",
+      "hint": "why this contract exists"
+    },
+    {
+      "label": "Requirements and interfaces",
+      "hint": "observable behaviour"
+    },
+    {
+      "label": "Acceptance",
+      "hint": "checks and independent oracle"
+    }
+  ]
+}

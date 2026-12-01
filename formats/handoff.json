@@ -1,0 +1,83 @@
+{
+  "directory": "work",
+  "kind": "work",
+  "selector": {
+    "type": "handoff"
+  },
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "W-0000",
+      "pattern": "W-\\d{4,}"
+    },
+    "status": {
+      "type": "string",
+      "example": "open",
+      "enum": [
+        "open",
+        "blocked",
+        "done"
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "example": "<YYYY-MM-DD>",
+      "format": "date"
+    },
+    "title": {
+      "type": "string",
+      "example": "<record title>",
+      "single_line": true
+    },
+    "type": {
+      "type": "string",
+      "example": "handoff",
+      "enum": [
+        "handoff"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "example": "<model identifier>",
+      "single_line": true
+    },
+    "bootstrap_revision": {
+      "type": "string",
+      "example": "<commit>",
+      "pattern": "[0-9a-f]{40}|[0-9a-f]{64}"
+    },
+    "brief": {
+      "type": "string",
+      "example": "<W-ID>",
+      "pattern": "W-\\d{4,}",
+      "required": false
+    }
+  },
+  "title_field": "title",
+  "sections": [
+    {
+      "label": "State",
+      "hint": "commit and work status"
+    },
+    {
+      "label": "Next",
+      "hint": "concrete next step"
+    },
+    {
+      "label": "Open",
+      "hint": "questions and blockers, or none"
+    },
+    {
+      "label": "Not checked",
+      "hint": "verification limits"
+    },
+    {
+      "label": "Written to",
+      "hint": "records updated"
+    },
+    {
+      "label": "Commands and output",
+      "hint": "verbatim results or pinned evidence"
+    }
+  ]
+}

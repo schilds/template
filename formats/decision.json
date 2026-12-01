@@ -1,0 +1,65 @@
+{
+  "directory": "docs/decisions",
+  "kind": "decision",
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "D-0000",
+      "pattern": "D-\\d{4,}"
+    },
+    "status": {
+      "type": "string",
+      "example": "accepted",
+      "enum": [
+        "accepted"
+      ]
+    },
+    "decided_by": {
+      "type": "string",
+      "example": "<accountable human>"
+    },
+    "date": {
+      "type": "string",
+      "example": "<YYYY-MM-DD>",
+      "format": "date"
+    },
+    "supersedes": {
+      "type": "string",
+      "example": null,
+      "pattern": "D-\\d{4,}",
+      "nullable": true
+    },
+    "premises": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "example": "<C-ID>",
+        "pattern": "C-\\d{4,}"
+      },
+      "example": []
+    }
+  },
+  "title_section": "Decision",
+  "sections": [
+    {
+      "label": "Decision",
+      "hint": "one sentence"
+    },
+    {
+      "label": "Context",
+      "hint": "what forced the choice"
+    },
+    {
+      "label": "Rationale",
+      "hint": "why this option"
+    },
+    {
+      "label": "Rejected",
+      "hint": "alternatives and why"
+    },
+    {
+      "label": "Revisit when",
+      "hint": "observable condition"
+    }
+  ]
+}

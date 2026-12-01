@@ -1,0 +1,36 @@
+{
+  "directory": "evidence",
+  "kind": "evidence",
+  "fields": {
+    "id": {
+      "type": "string",
+      "example": "E-0000",
+      "pattern": "E-\\d{4,}"
+    },
+    "title": {
+      "type": "string",
+      "example": "<record title>",
+      "single_line": true
+    }
+  },
+  "title_field": "title",
+  "heading": true,
+  "sections": [
+    {
+      "label": "Date and conditions",
+      "hint": "date, environment, inputs, constraints"
+    },
+    {
+      "label": "Method",
+      "hint": "command, producing script path and revision"
+    },
+    {
+      "label": "Raw output",
+      "hint": "output or external URI with content hash/version"
+    },
+    {
+      "label": "Limits",
+      "hint": "what this does not establish"
+    }
+  ]
+}
